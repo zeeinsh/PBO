@@ -1,12 +1,14 @@
 <?php
 
-require_once ('./propertyConstant.php');
+require_once ('./Jasa.php');
 
-use Pbo\Marketplace\Produk;
+use Pbo\Marketplace\Jasa;
 
-$produk = new Produk('P001', 'Laptop', 10000000, 5);
-
-
+$produk = new Jasa();
+$produk->setKode('P001')
+       ->setNama('Laptop')
+       ->setHarga(10000000)
+       ->setStok(5);
 
 echo "Produk: " . $produk->getNama();
 echo "<br/>";
@@ -17,7 +19,7 @@ echo "<br/>";
 echo "Stok: " . $produk->getStok();
 echo "<br/>";
 
-echo "Pajak: " . Produk::persenPajak() . "%";
+echo "Pajak: " . Jasa::persenPajak() . "%";
 echo "<br/>";
 
 echo "Total harga setelah pajak: Rp." . $produk->hitungTotal();
