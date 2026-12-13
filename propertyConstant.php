@@ -1,8 +1,9 @@
 <?php
 
 namespace Pbo\Marketplace;
-trait Produk {
 
+trait Produk
+{
     private string $kode;
     private string $nama;
     private int $harga;
@@ -10,55 +11,73 @@ trait Produk {
 
     public const PAJAK = 0.11;
 
-    #setter
-    public function setKode($kode) {
+    public function __construct(
+        string $kode = '',
+        string $nama = '',
+        int $harga = 0,
+        int $stok = 0
+    ) {
+        $this->kode = $kode;
+        $this->nama = $nama;
+        $this->harga = $harga;
+        $this->stok = $stok;
+    }
+
+    # setter
+    public function setKode(string $kode): self
+    {
         $this->kode = $kode;
         return $this;
     }
-    public function setNama($nama) {
+
+    public function setNama(string $nama): self
+    {
         $this->nama = $nama;
         return $this;
     }
-    public function setHarga($harga) {
-        if($harga <= 0) {
-            echo "Harga tidak boleh 0";
-            exit();
+
+    public function setHarga(int $harga): self
+    {
+        if ($harga <= 0) {
+            echo "Harga tidak boleh 0 atau kurang";
+            return $this;
         }
         $this->harga = $harga;
-        exit();
-    }
-    public function setStok($stok) {
-        if($stok <= 0) {
-            echo "Stok tidak boleh 0";
-            exit();
-        }
-        $this->stok = $stok;
-        exit();
+        return $this;
     }
 
-    #getter
-    public function getKode(){
+    public function setStok(int $stok): self
+    {
+        if ($stok <= 0) {
+            echo "Stok tidak boleh 0 atau kurang";
+            return $this;
+        }
+        $this->stok = $stok;
+        return $this;
+    }
+
+    # getter
+    public function getKode(): string
+    {
         return $this->kode;
     }
-    public function getNama(){
+
+    public function getNama(): string
+    {
         return $this->nama;
     }
-    public function getHarga(){
+
+    public function getHarga(): int
+    {
         return $this->harga;
     }
-    public function getStok(){
+
+    public function getStok(): int
+    {
         return $this->stok;
     }
 
-    #constructor
-    public function __construct($kode, $nama, $harga, $stok) {
-        $this->kode = $kode;
-        $this->nama = $nama;
-        $this->harga = $harga;
-        $this->stok = $stok;
-    }
-
-        //method
+    // method
     public static function persenPajak(): float
     {
         return self::PAJAK * 100;
@@ -83,4 +102,3 @@ trait Produk {
         echo "Total harga setelah pajak: Rp. " . $this->hitungTotal() . "<br/>";
     }
 }
-
